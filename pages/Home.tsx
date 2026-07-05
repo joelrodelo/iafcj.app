@@ -11,7 +11,7 @@ export const Home: React.FC = () => {
     description: 'Portal completo de herramientas digitales para la Iglesia Apostólica de la Fe en Cristo Jesús. Accede al Himnario Digital, guías para ministerio de alabanza y más.',
     canonical: '/',
   });
-  // Solo herramientas activas (las "Próximamente" se comunican en el blog para cumplir políticas Google Ads)
+  // "Próximamente" se comunica en el blog (cumplimiento políticas Google Ads)
   const tools: Tool[] = [
     {
       id: 'himnario',

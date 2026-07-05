@@ -159,7 +159,7 @@ export const ContactPage: React.FC = () => {
                 {' '}— Artículos y guías sobre nuestras herramientas
               </li>
               <li>
-                <Link to="/acerca-de" className="text-blue-600 hover:text-blue-800 underline">
+                <Link to="/nosotros" className="text-blue-600 hover:text-blue-800 underline">
                   Acerca de Nosotros
                 </Link>
                 {' '}— Información sobre IAFCJ App y nuestra misión

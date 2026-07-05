@@ -1,13 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { useSEO } from '../utils/useSEO';
+import { LegalPageLayout } from './LegalPageLayout';
 
-interface PrivacyPolicyProps {
-  onBack?: () => void;
-}
-
-export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBack }) => {
+export const PrivacyPolicy: React.FC = () => {
   useSEO({
     title: 'Política de Privacidad - IAFCJ App',
     description: 'Política de privacidad de IAFCJ App y Himnario Digital. Información sobre cómo manejamos tus datos.',
@@ -15,21 +11,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBack }) => {
   });
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      <div className="max-w-4xl mx-auto px-6 pt-24 pb-12 md:pt-32 md:pb-24">
-        {/* Header con botón de regreso */}
-        <div className="mb-8">
-          <Link
-            to="/"
-            className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors mb-6"
-          >
-            <ArrowLeft size={18} />
-            <span>Volver al inicio</span>
-          </Link>
-        </div>
-
-        {/* Contenido */}
-        <article className="prose prose-lg max-w-none">
+    <LegalPageLayout>
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-gray-900">
             Política de Privacidad
           </h1>
@@ -146,9 +128,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBack }) => {
               Para dudas relacionadas con esta política, puedes comunicarte a través de los medios de contacto disponibles en el sitio.
             </p>
           </section>
-        </article>
-      </div>
-    </div>
+    </LegalPageLayout>
   );
 };
 
