@@ -1,0 +1,108 @@
+// Snapshot post-build: visita cada ruta con Chromium headless y escribe el HTML
+// ya renderizado en dist/<ruta>/index.html. La SPA (router, blogLoader, etc.)
+// no cambia — esto solo le da al crawler el HTML final en vez del shell vacío.
+import { spawn } from 'node:child_process';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import puppeteer from 'puppeteer';
+
+const PORT = 4173;
+const BASE_URL = `http://localhost:${PORT}`;
+const DIST_DIR = path.resolve(process.cwd(), 'dist');
+
+const STATIC_ROUTES = ['/', '/blog', '/privacidad', '/acerca-de', '/contacto', '/terminos'];
+
+async function getBlogRoutes() {
+  const raw = await readFile(path.resolve(process.cwd(), 'posts/posts.json'), 'utf-8');
+  const posts = JSON.parse(raw);
+  return posts.map((p) => `/blog/${p.slug}`);
+}
+
+function waitForServer(url, timeoutMs = 15000) {
+  const start = Date.now();
+  return new Promise((resolve, reject) => {
+    const tryOnce = async () => {
+      try {
+        const res = await fetch(url);
+        if (res.ok) return resolve();
+      } catch {
+        // server not up yet
+      }
+      if (Date.now() - start > timeoutMs) {
+        return reject(new Error(`Timed out waiting for ${url}`));
+      }
+      setTimeout(tryOnce, 300);
+    };
+    tryOnce();
+  });
+}
+
+function outputPathFor(route) {
+  if (route === '/') return path.join(DIST_DIR, 'index.html');
+  return path.join(DIST_DIR, route.replace(/^\//, ''), 'index.html');
+}
+
+// Selector que confirma que el contenido real ya se pintó (no solo el shell).
+function waitSelectorFor(route) {
+  if (route.startsWith('/blog/')) return 'article h1';
+  if (route === '/blog') return '#root';
+  return '#root';
+}
+
+async function main() {
+  const routes = [...STATIC_ROUTES, ...(await getBlogRoutes())];
+
+  const preview = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], {
+    stdio: 'inherit',
+  });
+
+  const cleanup = () => {
+    preview.kill();
+  };
+  process.on('exit', cleanup);
+
+  try {
+    await waitForServer(BASE_URL);
+
+    const browser = await puppeteer.launch({ headless: true });
+    const failures = [];
+
+    for (const route of routes) {
+      const page = await browser.newPage();
+      try {
+        await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle0', timeout: 30000 });
+        await page.waitForSelector(waitSelectorFor(route), { timeout: 10000 });
+        // El título/meta se actualizan en un useEffect posterior al render del
+        // contenido (utils/useSEO.ts) — esperar a que salga del estado "Cargando...".
+        await page.waitForFunction(() => !document.title.startsWith('Cargando'), { timeout: 10000 });
+        const html = await page.content();
+
+        const outPath = outputPathFor(route);
+        await mkdir(path.dirname(outPath), { recursive: true });
+        await writeFile(outPath, html, 'utf-8');
+        console.log(`✓ prerendered ${route} -> ${path.relative(process.cwd(), outPath)}`);
+      } catch (err) {
+        console.error(`✗ failed to prerender ${route}:`, err.message);
+        failures.push(route);
+      } finally {
+        await page.close();
+      }
+    }
+
+    await browser.close();
+
+    if (failures.length > 0) {
+      console.error(`\nPrerender falló en ${failures.length} ruta(s): ${failures.join(', ')}`);
+      process.exitCode = 1;
+    } else {
+      console.log(`\nPrerender OK — ${routes.length} rutas.`);
+    }
+  } finally {
+    cleanup();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

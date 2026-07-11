@@ -1,4 +1,3 @@
-import matter from 'gray-matter';
 import type { BlogPost, BlogPostMetadata } from '../types';
 
 // Import posts metadata
@@ -29,6 +28,14 @@ export const getAllPosts = (): BlogPostMetadata[] => {
   );
 };
 
+// Quita el bloque de frontmatter (--- ... ---) del inicio del markdown.
+// No parseamos el YAML: posts.json ya trae esos mismos campos como metadata,
+// solo necesitamos el cuerpo del artículo.
+const stripFrontmatter = (markdown: string): string => {
+  const match = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  return (match ? markdown.slice(match[0].length) : markdown).trim();
+};
+
 export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   const metadata = postsMetadata.find(p => p.slug === slug);
   if (!metadata) {
@@ -37,7 +44,7 @@ export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
 
   // Try to load markdown content
   const markdown = await loadMarkdownContent(slug);
-  
+
   if (!markdown) {
     // Fallback: return metadata only (content will be empty)
     // In a real implementation, you'd want to handle this better
@@ -47,15 +54,9 @@ export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
     };
   }
 
-  const { data, content } = matter(markdown);
-  
   return {
-    slug: data.slug || slug,
-    title: data.title || metadata.title,
-    date: data.date || metadata.date,
-    category: data.category || metadata.category,
-    excerpt: data.excerpt || metadata.excerpt,
-    content,
+    ...metadata,
+    content: stripFrontmatter(markdown),
   };
 };
 

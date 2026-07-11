@@ -47,7 +47,15 @@ export const BlogPost: React.FC<BlogPostProps> = ({ post }) => {
             ← Volver al blog
           </Link>
           
-          <div className="flex items-center space-x-2 mb-6">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-6">
+            {post.author && (
+              <>
+                <Link to="/acerca-de" className="text-sm text-gray-500 hover:text-gray-700">
+                  {post.author}
+                </Link>
+                <span className="text-gray-300">•</span>
+              </>
+            )}
             <span className="text-sm text-gray-500">{formatDate(post.date)}</span>
             <span className="text-gray-300">•</span>
             <span className={`text-sm font-medium ${categoryStyle.text} ${categoryStyle.bg} px-3 py-1 rounded-full`}>

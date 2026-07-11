@@ -32,12 +32,12 @@
     },
     {
       "source": "/nosotros",
-      "destination": "/",
+      "destination": "/acerca-de",
       "permanent": true
     },
     {
       "source": "/nosotros/",
-      "destination": "/",
+      "destination": "/acerca-de",
       "permanent": true
     },
     {

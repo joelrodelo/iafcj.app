@@ -16,6 +16,7 @@ export interface BlogPostMetadata {
   date: string;
   category: string;
   excerpt: string;
+  author?: string;
 }
 
 export interface BlogPost extends BlogPostMetadata {
