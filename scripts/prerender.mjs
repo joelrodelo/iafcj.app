@@ -2,9 +2,9 @@
 // ya renderizado en dist/<ruta>/index.html. La SPA (router, blogLoader, etc.)
 // no cambia — esto solo le da al crawler el HTML final en vez del shell vacío.
 import { spawn } from 'node:child_process';
-import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
 
 const PORT = 4173;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -49,6 +49,53 @@ function waitSelectorFor(route) {
   return '#root';
 }
 
+async function fileExists(p) {
+  try {
+    await access(p);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// El contenedor de build de Vercel (y funciones serverless en general) es un
+// Linux mínimo sin las librerías que el Chrome normal de Puppeteer necesita
+// (falla con "libnspr4.so: cannot open shared object file"). @sparticuz/chromium
+// trae un binario de Chromium empaquetado específicamente para ese entorno.
+// En local, usamos el Chrome/Chromium ya instalado en la máquina.
+async function getLaunchOptions() {
+  if (process.env.VERCEL) {
+    const { default: chromium } = await import('@sparticuz/chromium');
+    return {
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
+      headless: true,
+    };
+  }
+
+  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+    return { headless: true, executablePath: process.env.PUPPETEER_EXECUTABLE_PATH };
+  }
+
+  const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/chromium',
+  ];
+  for (const candidate of candidates) {
+    if (await fileExists(candidate)) {
+      return { headless: true, executablePath: candidate };
+    }
+  }
+
+  throw new Error(
+    'No se encontró Chrome/Chromium local. Define PUPPETEER_EXECUTABLE_PATH ' +
+    'con la ruta a tu navegador antes de correr npm run build.'
+  );
+}
+
 async function main() {
   const routes = [...STATIC_ROUTES, ...(await getBlogRoutes())];
 
@@ -64,7 +111,7 @@ async function main() {
   try {
     await waitForServer(BASE_URL);
 
-    const browser = await puppeteer.launch({ headless: true });
+    const browser = await puppeteer.launch(await getLaunchOptions());
     const failures = [];
 
     for (const route of routes) {

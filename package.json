@@ -17,9 +17,10 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@sparticuz/chromium": "^148.0.0",
     "@types/node": "^22.14.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "puppeteer": "^24.0.0",
+    "puppeteer-core": "^25.3.0",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
   }
