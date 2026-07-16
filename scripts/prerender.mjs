@@ -8,6 +8,7 @@ import puppeteer from 'puppeteer-core';
 
 const PORT = 4173;
 const BASE_URL = `http://localhost:${PORT}`;
+const SITE_URL = 'https://iafcj.app';
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
 const STATIC_ROUTES = ['/', '/blog', '/privacidad', '/acerca-de', '/contacto', '/terminos'];
@@ -96,6 +97,22 @@ async function getLaunchOptions() {
   );
 }
 
+// Genera dist/sitemap.xml desde la misma lista de rutas que se prerenderiza,
+// reemplazando el que vite copia de public/. Una sola fuente de verdad: un post
+// nuevo en posts.json entra al sitemap automáticamente en el siguiente build.
+async function writeSitemap(routes) {
+  const today = new Date().toISOString().slice(0, 10);
+  const entries = routes
+    .map((route) => {
+      const loc = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`;
+    })
+    .join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  await writeFile(path.join(DIST_DIR, 'sitemap.xml'), xml, 'utf-8');
+  console.log(`✓ sitemap.xml generado con ${routes.length} URLs`);
+}
+
 async function main() {
   const routes = [...STATIC_ROUTES, ...(await getBlogRoutes())];
 
@@ -142,6 +159,7 @@ async function main() {
       console.error(`\nPrerender falló en ${failures.length} ruta(s): ${failures.join(', ')}`);
       process.exitCode = 1;
     } else {
+      await writeSitemap(routes);
       console.log(`\nPrerender OK — ${routes.length} rutas.`);
     }
   } finally {
