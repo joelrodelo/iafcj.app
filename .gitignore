@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# === Config de agentes de IA — política normalizada ===
+# Se commitea el contrato compartido: .agents/, .claude/skills/,
+# .claude/commands/, skills-lock.json, CLAUDE.md
+# Se ignora solo el estado local o derivado de instalación:
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.DS_Store
+# === fin config de agentes de IA ===

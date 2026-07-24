@@ -4,11 +4,12 @@ App/landing principal de la Iglesia Apostólica de la Fe en Cristo Jesús (IAFCJ
 
 ## Stack
 
-- React 19 + Vite + TypeScript
+- React 19 + Vite 6 + TypeScript
 - React Router v7
-- gray-matter — parseo de frontmatter en posts Markdown
 - react-markdown + remark-gfm — renderizado de contenido
 - Lucide React
+- puppeteer-core + @sparticuz/chromium — prerenderizado post-build
+- Tailwind **desde CDN** en `index.html`, no como dependencia
 
 ## Comandos
 
@@ -35,7 +36,11 @@ iafcj.app-main/
 
 ## Contenido del blog
 
-Los posts viven en `posts/` como archivos Markdown con frontmatter. gray-matter los parsea al cargar la app. No hay CMS — el contenido se edita directamente en los archivos `.md`.
+Dos piezas: `posts/posts.json` es el índice (slug, título, fecha, categoría, extracto, autor) y el cuerpo de cada artículo es un `.md` que `utils/blogLoader.ts` trae con `fetch(/posts/<slug>.md)` en tiempo de ejecución. **No hay frontmatter y `gray-matter` no está instalado** — publicar un post exige tocar los dos lugares.
+
+`npm run build` corre `scripts/prerender.mjs`: levanta el preview, visita cada ruta con Chromium headless y escribe el HTML renderizado en `dist/<ruta>/index.html`. Las rutas estáticas están listadas en ese script; las del blog salen de `posts.json`.
+
+`vite.config.ts` sigue inyectando `process.env.API_KEY` y `GEMINI_API_KEY` — residuo del scaffold de Google AI Studio. Nada del código los usa; se pueden borrar.
 
 ## Deploy
 
