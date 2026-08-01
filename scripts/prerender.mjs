@@ -13,6 +13,23 @@ const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
 const STATIC_ROUTES = ['/', '/blog', '/privacidad', '/acerca-de', '/contacto', '/terminos'];
 
+// Scripts de terceros que inyectan DOM en runtime. Si corren durante el
+// prerender, su markup queda horneado en el HTML estático (slots <ins> de
+// AdSense, iframes de doubleclick/recaptcha) y luego el script real inyecta
+// otro encima en el navegador del visitante. Bloquearlos también evita que
+// cada build dispare 24 pageviews falsos a Analytics.
+const BLOCKED_HOSTS = [
+  'googlesyndication.com',
+  'doubleclick.net',
+  'googletagmanager.com',
+  'google-analytics.com',
+  'google.com/recaptcha',
+];
+
+function isBlocked(url) {
+  return BLOCKED_HOSTS.some((host) => url.includes(host));
+}
+
 async function getBlogRoutes() {
   const raw = await readFile(path.resolve(process.cwd(), 'posts/posts.json'), 'utf-8');
   const posts = JSON.parse(raw);
@@ -133,6 +150,11 @@ async function main() {
 
     for (const route of routes) {
       const page = await browser.newPage();
+      await page.setRequestInterception(true);
+      page.on('request', (req) => {
+        if (isBlocked(req.url())) req.abort();
+        else req.continue();
+      });
       try {
         await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle0', timeout: 30000 });
         await page.waitForSelector(waitSelectorFor(route), { timeout: 10000 });
