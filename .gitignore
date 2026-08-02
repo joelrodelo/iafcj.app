@@ -32,3 +32,5 @@ dist-ssr
 CLAUDE.local.md
 .DS_Store
 # === fin config de agentes de IA ===
+.vercel
+.env*
