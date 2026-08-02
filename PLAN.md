@@ -43,7 +43,7 @@ contenido, y es lo único que mueve la aguja antes de mañana.
 
 ### 🟡 Calidad / deuda
 
-- [x] **`react-router-dom` con advisories de severidad alta** — resuelto, ver
+- [x] **`react-router-dom` con 2 advisories de severidad alta** — resuelto, ver
       changelog 2026-08-02.
 
 - [x] **`vite.config.ts` inyecta claves de un scaffold muerto** — resuelto, ver
