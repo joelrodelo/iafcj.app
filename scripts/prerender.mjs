@@ -92,7 +92,15 @@ async function getLaunchOptions() {
   }
 
   if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-    return { headless: true, executablePath: process.env.PUPPETEER_EXECUTABLE_PATH };
+    return {
+      headless: true,
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH,
+      // Los runners de GitHub Actions no traen user namespaces sin privilegios
+      // habilitados, así que el sandbox de Chrome revienta con "No usable
+      // sandbox". Solo se relaja en CI — el prerender visita únicamente rutas
+      // propias, ningún contenido de terceros.
+      args: process.env.CI ? ['--no-sandbox', '--disable-setuid-sandbox'] : [],
+    };
   }
 
   const candidates = [
