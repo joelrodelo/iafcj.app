@@ -1,11 +1,3 @@
----
-title: "Primeros Pasos para un Nuevo Creyente: Guía para los Primeros Meses de Fe"
-date: "2026-02-14"
-category: "Discipulado"
-excerpt: "Qué hacer en los primeros meses después de decidir seguir a Cristo: cómo empezar a leer la Biblia, por qué integrarte a una congregación, qué esperar del bautismo y cómo encontrar un mentor o discipulador."
-slug: "primeros-pasos-nuevo-creyente"
----
-
 Decidir seguir a Cristo es el paso más importante. Los meses que siguen definen si esa decisión se vuelve una vida transformada o una experiencia que se diluye con el tiempo. Esta guía es para quien acaba de tomar esa decisión y no sabe muy bien qué sigue.
 
 ## No tienes que entenderlo todo de inmediato

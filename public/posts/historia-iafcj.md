@@ -1,11 +1,3 @@
----
-title: "Conociendo la Iglesia Apostólica de la Fe en Cristo Jesús"
-date: "2025-01-03"
-category: "Historia"
-excerpt: "Una introducción a la historia, creencias y misión de la Iglesia Apostólica de la Fe en Cristo Jesús (IAFCJ). Conoce más sobre esta denominación cristiana y su compromiso con el evangelio y la comunidad."
-slug: "historia-iafcj"
----
-
 La Iglesia Apostólica de la Fe en Cristo Jesús (IAFCJ) es una denominación cristiana con una rica historia y un compromiso profundo con el evangelio y la comunidad. En este artículo, exploramos la historia, creencias fundamentales y misión de esta iglesia que ha servido a comunidades en todo el mundo.
 
 ## Orígenes e Historia

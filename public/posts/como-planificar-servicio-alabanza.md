@@ -1,11 +1,3 @@
----
-title: "Cómo Planificar un Servicio de Alabanza Efectivo: Guía Completa para Directores"
-date: "2025-01-30"
-category: "Guía"
-excerpt: "Aprende a planificar servicios de alabanza que realmente conecten con la congregación y faciliten la adoración genuina. Esta guía completa cubre desde la selección de himnos hasta la estructura del servicio."
-slug: "como-planificar-servicio-alabanza"
----
-
 Planificar un servicio de alabanza efectivo es tanto un arte como una ciencia. Requiere preparación espiritual, sensibilidad al Espíritu Santo, conocimiento de la congregación y habilidades organizacionales. En esta guía completa, exploramos los elementos esenciales para crear servicios de alabanza que realmente faciliten encuentros genuinos con Dios.
 
 ## Fundamentos de la Planificación

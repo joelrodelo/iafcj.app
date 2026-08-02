@@ -1,11 +1,3 @@
----
-title: "Mejoras Continuas en la Plataforma"
-date: "2025-01-15"
-category: "Mejoras"
-excerpt: "Nuestro compromiso con la excelencia significa mejora continua. En este artículo, explicamos cómo estamos optimizando la experiencia de usuario, agregando nuevo contenido valioso y asegurando que nuestras herramientas sean accesibles y útiles para todos."
-slug: "mejoras-plataforma"
----
-
 En IAFCJ App, creemos firmemente en la mejora continua. Nuestro compromiso con la excelencia significa que nunca estamos satisfechos con el status quo. Cada día trabajamos para hacer que nuestras herramientas sean más útiles, accesibles y valiosas para la comunidad de la Iglesia Apostólica de la Fe en Cristo Jesús.
 
 ## Nuestro Enfoque en la Mejora

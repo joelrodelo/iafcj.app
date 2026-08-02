@@ -1,11 +1,3 @@
----
-title: "Cómo Construir un Tiempo Devocional Diario que Realmente Sostengas"
-date: "2026-02-10"
-category: "Vida Cristiana"
-excerpt: "Guía práctica para establecer un tiempo devocional diario realista: cuánto tiempo dedicarle, qué leer primero, cómo orar cuando no sabes qué decir, y qué hacer cuando fallas un día (o una semana)."
-slug: "guia-vida-devocional-diaria"
----
-
 La mayoría de los creyentes no fallan en su vida devocional por falta de fe. Fallan porque empiezan con un plan que no pueden sostener: una hora diaria, un capítulo entero, oración estructurada de veinte minutos. A la segunda semana ya no lo hacen y cargan con la culpa. Esta guía propone algo distinto: un tiempo devocional que sí puedas mantener dentro de seis meses.
 
 ## Empieza más pequeño de lo que crees necesario

@@ -1,11 +1,3 @@
----
-title: "Lanzamiento del Himnario Digital IAFCJ"
-date: "2025-01-27"
-category: "Lanzamiento"
-excerpt: "Estamos emocionados de anunciar el lanzamiento oficial del Himnario Digital IAFCJ, una herramienta diseñada para facilitar el acceso a los himnos y coros utilizados en los servicios de la Iglesia Apostólica de la Fe en Cristo Jesús. Esta plataforma representa meses de trabajo y nuestro compromiso de servir a la comunidad con herramientas digitales útiles y accesibles."
-slug: "lanzamiento-himnario-digital"
----
-
 Estamos emocionados de anunciar el lanzamiento oficial del **Himnario Digital IAFCJ**, una herramienta diseñada para facilitar el acceso a los himnos y coros utilizados en los servicios de la Iglesia Apostólica de la Fe en Cristo Jesús.
 
 ## Un Proyecto con Propósito

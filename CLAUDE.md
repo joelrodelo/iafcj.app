@@ -9,7 +9,8 @@ App/landing principal de la Iglesia Apostólica de la Fe en Cristo Jesús (IAFCJ
 - react-markdown + remark-gfm — renderizado de contenido
 - Lucide React
 - puppeteer-core + @sparticuz/chromium — prerenderizado post-build
-- Tailwind **desde CDN** en `index.html`, no como dependencia
+- Tailwind 3.4 como dependencia real, compilado en el build (2026-08-01 dejó
+  de venir de `cdn.tailwindcss.com`)
 
 ## Comandos
 
@@ -36,11 +37,11 @@ iafcj.app-main/
 
 ## Contenido del blog
 
-Dos piezas: `posts/posts.json` es el índice (slug, título, fecha, categoría, extracto, autor) y el cuerpo de cada artículo es un `.md` que `utils/blogLoader.ts` trae con `fetch(/posts/<slug>.md)` en tiempo de ejecución. **No hay frontmatter y `gray-matter` no está instalado** — publicar un post exige tocar los dos lugares.
+Dos piezas: `posts/posts.json` es el índice (slug, título, fecha, categoría, extracto, autor) y el cuerpo de cada artículo es un `.md` en `public/posts/` que `utils/blogLoader.ts` trae con `fetch(/posts/<slug>.md)` en tiempo de ejecución. Sin frontmatter (se quitó de los 18 archivos el 2026-08-02) y `gray-matter` nunca se instaló — publicar un post exige tocar los dos lugares. Ver `GUIA-BLOG.md`.
 
-`npm run build` corre `scripts/prerender.mjs`: levanta el preview, visita cada ruta con Chromium headless y escribe el HTML renderizado en `dist/<ruta>/index.html`. Las rutas estáticas están listadas en ese script; las del blog salen de `posts.json`.
+Si `fetch` falla, `getPostBySlug` devuelve `null` (no rellena con `# título + excerpt`): la página muestra "Post no encontrado" y el prerender falla esa ruta en vez de hornear una página vacía.
 
-`vite.config.ts` sigue inyectando `process.env.API_KEY` y `GEMINI_API_KEY` — residuo del scaffold de Google AI Studio. Nada del código los usa; se pueden borrar.
+`npm run build` corre `scripts/prerender.mjs`: levanta el preview, visita cada ruta con Chromium headless y escribe el HTML renderizado en `dist/<ruta>/index.html`. Las rutas estáticas están listadas en ese script; las del blog salen de `posts.json`. `.github/workflows/ci.yml` corre `typecheck` + este build completo (con Chrome vía `browser-actions/setup-chrome`) en cada push a `main` y cada PR.
 
 ## Deploy
 

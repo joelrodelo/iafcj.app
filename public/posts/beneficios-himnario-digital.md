@@ -1,11 +1,3 @@
----
-title: "Los Beneficios del Himnario Digital para Tu Congregación"
-date: "2025-01-08"
-category: "Beneficios"
-excerpt: "Descubre cómo el Himnario Digital IAFCJ puede transformar la experiencia de adoración en tu congregación. Desde ahorro de costos hasta mejor accesibilidad, exploramos todos los beneficios prácticos de esta herramienta moderna."
-slug: "beneficios-himnario-digital"
----
-
 El Himnario Digital IAFCJ representa más que una simple modernización de un recurso tradicional. Es una herramienta que puede transformar significativamente cómo tu congregación se acerca a la adoración y el ministerio musical. En este artículo, exploramos los beneficios prácticos y tangibles que esta herramienta ofrece.
 
 ## Beneficios Económicos

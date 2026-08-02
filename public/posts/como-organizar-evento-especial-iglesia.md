@@ -1,11 +1,3 @@
----
-title: "Cómo Organizar un Evento Especial en tu Congregación sin que se te Escape Nada"
-date: "2026-02-12"
-category: "Organización"
-excerpt: "Guía práctica para organizar bautismos, campamentos, Semana Santa, Navidad y otros eventos especiales de la congregación: cronograma, roles, presupuesto y los errores más comunes que retrasan todo."
-slug: "como-organizar-evento-especial-iglesia"
----
-
 Bautismos, campamentos, Semana Santa, la cena navideña, el aniversario de la congregación: casi toda iglesia local organiza varios eventos especiales al año, y casi siempre se organizan igual — a las carreras, la semana anterior, con dos o tres personas cargando todo el peso. Esta guía es un marco práctico para que eso deje de pasar.
 
 ## Empieza con la pregunta que casi nadie hace primero

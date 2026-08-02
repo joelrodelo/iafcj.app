@@ -1,11 +1,3 @@
----
-title: "Tecnología para el Ministro: Herramientas Digitales que Transforman el Ministerio Pastoral"
-date: "2025-01-28"
-category: "Recursos"
-excerpt: "Descubre cómo los pastores y ministros pueden aprovechar la tecnología moderna para mejorar su ministerio, desde la preparación de sermones hasta la administración de la iglesia. Una guía práctica para líderes eclesiásticos."
-slug: "tecnologia-ministro-iglesia"
----
-
 En el siglo XXI, la tecnología ha transformado prácticamente todos los aspectos de la vida, y el ministerio pastoral no es la excepción. Los pastores y ministros que aprenden a aprovechar las herramientas digitales disponibles pueden mejorar significativamente su efectividad, organización y alcance. En este artículo, exploramos cómo la tecnología puede servir al ministerio pastoral de manera práctica y efectiva.
 
 ## La Tecnología como Herramienta de Servicio

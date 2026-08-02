@@ -1,11 +1,3 @@
----
-title: "Guía Completa para Usar el Himnario Digital IAFCJ"
-date: "2025-01-10"
-category: "Guía"
-excerpt: "Aprende a aprovechar al máximo el Himnario Digital IAFCJ con esta guía completa. Descubre todas las funcionalidades, consejos y trucos para usar esta herramienta de manera efectiva durante servicios, ensayos y devocionales personales."
-slug: "guia-uso-himnario-digital"
----
-
 El Himnario Digital IAFCJ es una herramienta poderosa diseñada para facilitar el acceso a los himnos y coros utilizados en los servicios de la Iglesia Apostólica de la Fe en Cristo Jesús. Esta guía completa te ayudará a aprovechar al máximo todas las funcionalidades disponibles.
 
 ## Introducción al Himnario Digital

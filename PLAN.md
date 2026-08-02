@@ -34,13 +34,8 @@ actualizado: 2026-08-01
   - Evidencia: `max(date)` sobre `posts/posts.json` = `2026-02-14`.
     Distribución: 12 posts en ene-2025, 6 en feb-2026, nada después.
 
-- [ ] **`og:image` y el logo del schema apuntan a archivos que no existen.**
-      Ambas URLs devuelven 200 pero con `content-type: text/html` — es el
-      rewrite de `vercel.json` sirviendo el SPA. Structured data inválido y
-      previews sociales rotos.
-  - Evidencia: `curl -sI https://iafcj.app/og.png` y `/logo.png` →
-    `content-type: text/html; charset=utf-8`. Referenciados en
-    `index.html` (`<meta property="og:image">` y el JSON-LD `Organization`).
+- [x] **`og:image` y el logo del schema apuntan a archivos que no existen** —
+      resuelto, ver changelog 2026-08-02.
 
 **Ventana**: la revisión de AdSense se puede pedir a partir del **2026-08-02**.
 La violación de política ya está cerrada (ver changelog); lo que queda arriba es
@@ -48,50 +43,24 @@ contenido, y es lo único que mueve la aguja antes de mañana.
 
 ### 🟡 Calidad / deuda
 
-- [ ] **`react-router-dom` con 2 advisories de severidad alta.** Incluye RCE por
-      deserialización en el turbo-stream vendorizado y XSS almacenado vía header
-      `Location` sin escapar en redirects prerenderizados — este último toca
-      directamente el flujo de prerender del proyecto.
-  - Evidencia: `npm audit --omit=dev` → `react-router` 6.0.0–8.2.0 y
-    `react-router-dom` 7.0.0-pre.0–7.14.1, ambos `high`. Instalado: `^7.12.0`.
-    Hay fix disponible.
+- [x] **`react-router-dom` con advisories de severidad alta** — resuelto, ver
+      changelog 2026-08-02.
 
-- [ ] **`vite.config.ts` inyecta claves de un scaffold muerto.** Define
-      `process.env.API_KEY` y `process.env.GEMINI_API_KEY` en el bundle. Residuo
-      de Google AI Studio; ningún archivo del proyecto los lee.
-  - Evidencia: `vite.config.ts:11-13`. `grep -r GEMINI_API_KEY` no devuelve
-    ningún uso en `pages/`, `components/`, `utils/`.
+- [x] **`vite.config.ts` inyecta claves de un scaffold muerto** — resuelto, ver
+      changelog 2026-08-02.
 
-- [ ] **El fallback de `getPostBySlug` puede prerenderizar una página vacía.** Si
-      el `fetch` del `.md` falla, devuelve `# título + excerpt` como cuerpo. El
-      prerender igual encuentra su `article h1`, da el snapshot por bueno y
-      escribe una página de dos párrafos a `dist/`. Justo el tipo de página que
-      cuenta como thin content.
-  - Evidencia: `utils/blogLoader.ts:47-54`; el selector de espera está en
-    `scripts/prerender.mjs` (`waitSelectorFor` → `'article h1'`).
+- [x] **El fallback de `getPostBySlug` puede prerenderizar una página vacía** —
+      resuelto, ver changelog 2026-08-02.
 
-- [ ] **Doble fuente de verdad en los posts.** Cada artículo declara title, date,
-      excerpt y slug dos veces: en `posts/posts.json` y en el frontmatter del
-      `.md`. Solo se lee el JSON; el frontmatter se descarta con un regex. Nada
-      impide que se desincronicen.
-  - Evidencia: `utils/blogLoader.ts:33-37` (`stripFrontmatter`) descarta el
-    bloque sin parsearlo. Los 18 `.md` en `public/posts/` traen frontmatter.
+- [x] **Doble fuente de verdad en los posts** — resuelto, ver changelog
+      2026-08-02.
 
-- [ ] **Tres guías de blog contradictorias en la raíz.** `GUIA-BLOG.md`,
-      `GUIA-BLOG-NUEVA.md` e `INSTALACION-BLOG.md` describen sistemas distintos.
-      La de instalación manda a instalar `gray-matter`, que no es dependencia ni
-      se usa.
-  - Evidencia: `grep -l gray-matter *.md` → `INSTALACION-BLOG.md`.
-    `package.json` no lo lista. El parseo real es el regex de `blogLoader.ts`.
+- [x] **Tres guías de blog contradictorias en la raíz** — resuelto, ver
+      changelog 2026-08-02.
 
-- [ ] **Sin CI.** No hay `.github/`. El build incluye un prerender con Chromium
-      headless que puede romperse en silencio; hoy solo se detecta al desplegar.
-  - Evidencia: `ls -d .github` → no existe.
+- [x] **Sin CI** — resuelto, ver changelog 2026-08-02.
 
-- [ ] **Tailwind desde CDN en producción.** `cdn.tailwindcss.com` compila en el
-      navegador en cada visita. El propio Tailwind lo marca como solo para
-      desarrollo.
-  - Evidencia: `index.html:84`.
+- [x] **Tailwind desde CDN en producción** — resuelto, ver changelog 2026-08-02.
 
 ### 🟢 Ideas (no comprometidas)
 
@@ -104,6 +73,51 @@ contenido, y es lo único que mueve la aguja antes de mañana.
       llama "valor añadido" y lo que ningún ajuste técnico sustituye.
 
 ## Changelog
+
+### 2026-08-02 — 6 pendientes técnicos, ninguno de contenido
+
+- [x] **`react-router-dom` con advisories de severidad alta.** Bump a `^7.18.2`
+  (dentro del rango semver ya declarado, no rompe la API). Cerró 8 de 9
+  advisories: el turbo-stream RCE y el XSS de redirects prerenderizados que
+  originaron esta tarjeta. Queda 1 advisory alto (`GHSA-qwww-vcr4-c8h2`, "RSC
+  Mode CSRF Bypass") que exige React Router 8 — **no se forzó**: el proyecto
+  usa `<BrowserRouter>` de SPA plano (`index.tsx:4,15`), sin modo RSC ni
+  `react-router.config.ts`, así que la vulnerabilidad no aplica a como corre
+  este código. Build + prerender de las 24 rutas verificado tras el bump.
+- [x] **`og:image` y el logo del schema apuntaban a archivos que no existen** —
+  ya estaba resuelto desde el 2026-08-01 (`9de59b4`, antes de esta sesión).
+  Verificado con `curl -sI`: `content-type: image/png`, 200 en ambos.
+- [x] **`vite.config.ts` inyectaba claves de un scaffold muerto** — mismo commit
+  `9de59b4`, ya no están. Verificado leyendo el archivo completo.
+- [x] **Tailwind desde CDN en producción** — mismo commit `9de59b4`: Tailwind
+  pasó a ser dependencia real (`^3.4.19`) compilada en el build. Verificado:
+  cero referencias a `cdn.tailwindcss.com` en el repo.
+- [x] **El fallback de `getPostBySlug` puede prerenderizar una página vacía.**
+  `blogLoader.ts` ahora devuelve `null` si el `.md` no carga, en vez de rellenar
+  con `# título + excerpt`. `BlogPostPage` ya mostraba "Post no encontrado"
+  (sin `<article>`) para el caso `null` — no hacía falta tocar esa parte. El
+  prerender espera el selector `article h1` con timeout de 10s: si el post no
+  existe, la ruta falla el build en vez de hornear una página de dos párrafos.
+  Verificado: build completo, 24/24 rutas OK, sin fallback activado.
+- [x] **Doble fuente de verdad en los posts.** Los 18 `.md` de `public/posts/`
+  traían un bloque `--- ... ---` que nadie parseaba (`stripFrontmatter` lo
+  descartaba con regex): se borró de los 18 archivos y se eliminó
+  `stripFrontmatter()` de `blogLoader.ts` (ya no hace falta, no hay nada que
+  quitar). `posts.json` queda como única fuente de metadata.
+- [x] **Tres guías de blog contradictorias.** `GUIA-BLOG.md` describía el
+  sistema viejo (editar `index.html` por número de línea), que ya no existe
+  desde el 2026-08-01. `INSTALACION-BLOG.md` mandaba instalar `gray-matter`,
+  nunca usado. Las dos se borraron. `GUIA-BLOG-NUEVA.md` se reescribió como
+  `GUIA-BLOG.md` único, corregido en dos puntos que ya no eran ciertos: sin
+  frontmatter (se acaba de quitar) y el `.md` va directo en `public/posts/`,
+  no en `posts/` + copia (esa carpeta solo tiene `posts.json`).
+- [x] **Sin CI.** `.github/workflows/ci.yml`: `typecheck` + build completo
+  (incluye el prerender con Chromium, instalado vía `browser-actions/setup-chrome@v2`
+  + `PUPPETEER_EXECUTABLE_PATH`) en cada push a `main` y cada PR. De paso salió
+  un bug preexistente que habría roto el primer run: `blogLoader.ts` no
+  exportaba el tipo `BlogPost` que `pages/BlogPostPage.tsx` importaba —
+  confirmado con `git stash` que ya fallaba antes de esta sesión. Un `export
+  type` lo arregla. `npm run typecheck` limpio.
 
 ### 2026-08-01
 

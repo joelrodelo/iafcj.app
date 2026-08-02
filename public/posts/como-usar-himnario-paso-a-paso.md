@@ -1,11 +1,3 @@
----
-title: "Cómo usar el Himnario Digital: Guía paso a paso"
-date: "2026-02-05"
-category: "Guía"
-excerpt: "Tutorial práctico para sacar el máximo provecho del Himnario Digital IAFCJ. Desde cómo abrirlo en tu dispositivo hasta búsqueda por número, título o letra, y consejos para usarlo en servicios y ensayos."
-slug: "como-usar-himnario-paso-a-paso"
----
-
 El Himnario Digital de IAFCJ está disponible las 24 horas en [himnario.iafcj.app](https://himnario.iafcj.app). Esta guía paso a paso te ayuda a usarlo en servicios, ensayos o devocionales.
 
 ## Paso 1: Abrir el Himnario

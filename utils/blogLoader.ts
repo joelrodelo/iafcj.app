@@ -1,3 +1,4 @@
+export type { BlogPost, BlogPostMetadata } from '../types';
 import type { BlogPost, BlogPostMetadata } from '../types';
 
 // Import posts metadata
@@ -28,14 +29,6 @@ export const getAllPosts = (): BlogPostMetadata[] => {
   );
 };
 
-// Quita el bloque de frontmatter (--- ... ---) del inicio del markdown.
-// No parseamos el YAML: posts.json ya trae esos mismos campos como metadata,
-// solo necesitamos el cuerpo del artículo.
-const stripFrontmatter = (markdown: string): string => {
-  const match = markdown.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
-  return (match ? markdown.slice(match[0].length) : markdown).trim();
-};
-
 export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   const metadata = postsMetadata.find(p => p.slug === slug);
   if (!metadata) {
@@ -46,17 +39,18 @@ export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
   const markdown = await loadMarkdownContent(slug);
 
   if (!markdown) {
-    // Fallback: return metadata only (content will be empty)
-    // In a real implementation, you'd want to handle this better
-    return {
-      ...metadata,
-      content: `# ${metadata.title}\n\n${metadata.excerpt}`,
-    };
+    // Sin el .md no hay artículo real que mostrar. Devolver metadata con
+    // relleno horneaba páginas de dos párrafos que el prerender daba por
+    // buenas (encontraban su `article h1`) — exactamente el thin content que
+    // afectó la revisión de AdSense. null hace que BlogPostPage muestre
+    // "Post no encontrado" (sin <article>), así que el prerender falla fuerte
+    // en esa ruta en vez de hornear una página vacía en silencio.
+    return null;
   }
 
   return {
     ...metadata,
-    content: stripFrontmatter(markdown),
+    content: markdown.trim(),
   };
 };
 

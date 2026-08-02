@@ -1,11 +1,3 @@
----
-title: "La Importancia de la Tecnología en la Iglesia Moderna"
-date: "2025-01-05"
-category: "Reflexión"
-excerpt: "Exploramos cómo la tecnología puede servir al ministerio y fortalecer la comunidad eclesiástica. Desde herramientas digitales hasta plataformas en línea, descubrimos el papel de la tecnología en la iglesia del siglo XXI."
-slug: "importancia-tecnologia-iglesia"
----
-
 En un mundo cada vez más digitalizado, la iglesia no puede quedarse atrás. La tecnología, cuando se usa apropiadamente, puede ser una herramienta poderosa para fortalecer el ministerio, facilitar la comunicación y servir mejor a la comunidad. En este artículo, exploramos cómo la tecnología puede servir a la misión de la iglesia en el siglo XXI.
 
 ## Tecnología como Herramienta de Servicio

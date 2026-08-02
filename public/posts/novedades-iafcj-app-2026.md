@@ -1,11 +1,3 @@
----
-title: "Novedades en IAFCJ App: Lo que viene este año"
-date: "2026-02-07"
-category: "Actualización"
-excerpt: "Resumen de lo que el equipo de IAFCJ App tiene en mente para 2026: mejoras en el Himnario Digital, posibles nuevas herramientas y cómo la comunidad puede participar con su feedback."
-slug: "novedades-iafcj-app-2026"
----
-
 IAFCJ App cerró 2025 con el Himnario Digital como herramienta principal y un blog activo con guías y reflexiones. En 2026 seguimos enfocados en mejorar lo que ya existe y en escuchar a la comunidad.
 
 ## Himnario Digital: prioridad

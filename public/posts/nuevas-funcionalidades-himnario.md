@@ -1,11 +1,3 @@
----
-title: "Nuevas Funcionalidades en el Himnario Digital"
-date: "2025-01-25"
-category: "Actualización"
-excerpt: "Basándonos en el feedback de nuestros usuarios, hemos implementado varias mejoras significativas al Himnario Digital. Estas actualizaciones incluyen mejoras en la búsqueda, organización de contenido y experiencia de usuario en dispositivos móviles."
-slug: "nuevas-funcionalidades-himnario"
----
-
 Basándonos en el feedback valioso de nuestros usuarios, hemos implementado varias mejoras significativas al Himnario Digital IAFCJ. Estas actualizaciones están diseñadas para hacer que la herramienta sea más útil, rápida y fácil de usar, especialmente durante los servicios y en situaciones donde el acceso rápido a los himnos es esencial.
 
 ## Mejoras en la Búsqueda
