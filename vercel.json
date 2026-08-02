@@ -63,7 +63,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!robots\\.txt|sitemap\\.xml|ads\\.txt|assets/).*)",
+      "source": "/((?!robots\\.txt|sitemap\\.xml|ads\\.txt|assets/|posts/|.*\\.(?:png|jpg|jpeg|webp|svg|ico|txt|xml|json|webmanifest)$).*)",
       "destination": "/index.html"
     }
   ]
