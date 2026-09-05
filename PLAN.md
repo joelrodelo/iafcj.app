@@ -4,12 +4,12 @@ estado: activo
 url_publica: https://iafcj.app
 publicado: true
 fizzy_board: null
-actualizado: 2026-08-01
+actualizado: 2026-09-04
 ---
 
 # PLAN — church/iafcj.app-main
 
-> Estado: activo · Última revisión: 2026-08-01
+> Estado: activo · Última revisión: 2026-09-04
 > App/landing de la IAFCJ con blog en Markdown. Publicado en https://iafcj.app (Vercel `iafcj.app`), público e indexable.
 
 ## Pendientes
@@ -34,14 +34,45 @@ actualizado: 2026-08-01
   - Evidencia: `max(date)` sobre `posts/posts.json` = `2026-02-14`.
     Distribución: 12 posts en ene-2025, 6 en feb-2026, nada después.
 
-- [x] **`og:image` y el logo del schema apuntan a archivos que no existen** —
-      resuelto, ver changelog 2026-08-02.
+**Revisado el 2026-08-18 y confirmado que sigue igual**: `posts/posts.json`
+sin cambios desde febrero, 0 imágenes en los 18 `.md`, sin ruta de autor.
+
+**Los tres son contenido, y ninguno se puede cerrar sin Joel.** Vale decirlo
+explícito para que no vuelvan a aparecer como "trabajo técnico pendiente":
+
+1. **Autoría**: hace falta una persona real — nombre, bio, foto — y quién la
+   firma es decisión de la iglesia. Inventar un autor plausible para pasar la
+   revisión de AdSense sería exactamente lo que esa revisión busca detectar.
+   Lo técnico (ruta `/autor/<slug>`, `author` por post, schema `Person`) es
+   media tarde de trabajo, y arranca en cuanto haya un nombre.
+2. **Imágenes**: 18 artículos sin una sola. Necesita fotos reales de la
+   congregación o una decisión de qué usar; el trabajo técnico es el después.
+3. **Blog dormido**: seis meses sin publicar. Es escribir, no programar.
 
 **Ventana**: la revisión de AdSense se puede pedir a partir del **2026-08-02**.
 La violación de política ya está cerrada (ver changelog); lo que queda arriba es
 contenido, y es lo único que mueve la aguja antes de mañana.
 
-### 🟡 Calidad / deuda
+### 🟢 Ideas (no comprometidas)
+
+- [ ] **Página de autor** (`/autor/<slug>`) con bio y foto, enlazada desde cada
+      post. Cierra el pendiente de E-E-A-T de forma estructural en vez de solo
+      cambiar el string del autor.
+- [ ] **`llms.txt`** para describir el sitio a buscadores generativos.
+- [ ] **Contenido que solo este sitio puede tener**: fotos de servicios,
+      historia local de la congregación, entrevistas. Es lo único que Google
+      llama "valor añadido" y lo que ningún ajuste técnico sustituye.
+
+## Changelog
+
+### Cerrado antes del 2026-09-04, fecha sin registrar
+
+> Bajados de «Pendientes» el 2026-09-04 por `/rodelo-plan`. Estaban
+> marcados `- [x]` pero seguían arriba, contra la regla de la casa.
+> La fecha real de cada uno no quedó registrada en su momento.
+
+- [x] **`og:image` y el logo del schema apuntan a archivos que no existen** —
+      resuelto, ver changelog 2026-08-02.
 
 - [x] **`react-router-dom` con 2 advisories de severidad alta** — resuelto, ver
       changelog 2026-08-02.
@@ -61,18 +92,6 @@ contenido, y es lo único que mueve la aguja antes de mañana.
 - [x] **Sin CI** — resuelto, ver changelog 2026-08-02.
 
 - [x] **Tailwind desde CDN en producción** — resuelto, ver changelog 2026-08-02.
-
-### 🟢 Ideas (no comprometidas)
-
-- [ ] **Página de autor** (`/autor/<slug>`) con bio y foto, enlazada desde cada
-      post. Cierra el pendiente de E-E-A-T de forma estructural en vez de solo
-      cambiar el string del autor.
-- [ ] **`llms.txt`** para describir el sitio a buscadores generativos.
-- [ ] **Contenido que solo este sitio puede tener**: fotos de servicios,
-      historia local de la congregación, entrevistas. Es lo único que Google
-      llama "valor añadido" y lo que ningún ajuste técnico sustituye.
-
-## Changelog
 
 ### 2026-08-02 — 6 pendientes técnicos, ninguno de contenido
 
