@@ -46,7 +46,7 @@ export const Home: React.FC = () => {
           
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6">
             Herramientas para la <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-blue-500">
+            <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-700 to-blue-500">
               Iglesia Digital
             </span>
           </h1>
@@ -62,7 +62,7 @@ export const Home: React.FC = () => {
             href="https://himnario.iafcj.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-colors shadow-xs"
           >
             Abrir Himnario Digital
             <ArrowUpRight size={18} />
@@ -184,7 +184,7 @@ export const Home: React.FC = () => {
         </section>
 
         {/* Sección de Compromiso */}
-        <section className="mb-20 bg-gradient-to-r from-blue-50 to-gray-50 rounded-xl p-8">
+        <section className="mb-20 bg-linear-to-r from-blue-50 to-gray-50 rounded-xl p-8">
           <h2 className="text-3xl font-bold mb-6 text-gray-900">
             Nuestro Compromiso Contigo
           </h2>

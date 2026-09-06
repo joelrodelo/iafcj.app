@@ -39,7 +39,7 @@ export const BlogPost: React.FC<BlogPostProps> = ({ post }) => {
       </div>
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 pt-24 pb-12 md:pt-32 md:pb-16 min-h-screen flex flex-col">
-        <article className="flex-grow">
+        <article className="grow">
           <Link 
             to="/blog" 
             className="inline-flex items-center text-blue-600 hover:text-blue-800 mb-6 text-sm font-medium"

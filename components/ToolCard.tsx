@@ -17,7 +17,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
         href: tool.url,
         target: tool.isExternal ? '_blank' : undefined,
         rel: tool.isExternal ? 'noopener noreferrer' : undefined,
-        className: 'block p-6 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-all duration-300 group',
+        className: 'block p-6 rounded-2xl bg-white border border-gray-100 shadow-xs hover:shadow-md hover:border-blue-100 transition-all duration-300 group',
       };
 
   return (
