@@ -63,6 +63,11 @@ contenido, y es lo único que mueve la aguja antes de mañana.
       historia local de la congregación, entrevistas. Es lo único que Google
       llama "valor añadido" y lo que ningún ajuste técnico sustituye.
 
+### 🟡 Calidad / deuda
+
+- [ ] **Deps: falta red de seguridad.** Sin tests, el sweep de `scripts/deps.md` es a ciegas. Agregar un smoke test (build + ruta crítica) antes de actualizar paquetería.
+
+
 ## Changelog
 
 ### Cerrado antes del 2026-09-04, fecha sin registrar
