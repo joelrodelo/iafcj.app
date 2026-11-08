@@ -65,7 +65,8 @@ contenido, y es lo único que mueve la aguja antes de mañana.
 
 ### 🟡 Calidad / deuda
 
-- [ ] **Deps: falta red de seguridad.** Sin tests, el sweep de `scripts/deps.md` es a ciegas. Agregar un smoke test (build + ruta crítica) antes de actualizar paquetería.
+- [x] **Deps: falta red de seguridad.** Sin tests, el sweep de `scripts/deps.md` es a ciegas. Agregar un smoke test (build + ruta crítica) antes de actualizar paquetería.
+  - Hecho 2026-11-08: `build.test.mjs` (`node:test`, sin deps nuevas) corre el build completo y hace assert sobre `dist/` (título de home, h1 de un post, sitemap). Correr con `npm test` (o `node --test build.test.mjs`); tarda ~50 s y necesita Chrome local. Comprobado: 4/4 verdes.
 
 
 ## Changelog
