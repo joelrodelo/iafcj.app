@@ -9,8 +9,7 @@ App/landing principal de la Iglesia Apostólica de la Fe en Cristo Jesús (IAFCJ
 - react-markdown + remark-gfm — renderizado de contenido
 - Lucide React
 - puppeteer-core + @sparticuz/chromium — prerenderizado post-build
-- Tailwind 3.4 como dependencia real, compilado en el build (2026-08-01 dejó
-  de venir de `cdn.tailwindcss.com`)
+- Tailwind 4 (`@tailwindcss/postcss`) como dependencia real, compilado en el build
 
 ## Comandos
 
