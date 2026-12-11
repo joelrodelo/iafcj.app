@@ -71,6 +71,10 @@ export const BlogPost: React.FC<BlogPostProps> = ({ post }) => {
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
+                // Las imágenes de las guías son capturas de celular (390×720)
+                img: ({ src, alt }) => (
+                  <img src={src} alt={alt} loading="lazy" width={390} height={720} className="mx-auto my-6 h-auto w-full max-w-xs rounded-2xl border border-gray-200" />
+                ),
                 h2: ({ children }) => (
                   <h2 className="text-3xl font-semibold mb-6 mt-10 text-gray-900">
                     {children}

@@ -22,17 +22,21 @@ actualizado: 2026-09-04
       "quién está detrás de esto".
   - Evidencia: `posts/posts.json` → los 18 registros tienen
     `"author": "Equipo IAFCJ App"`. No existe ruta de autor en `App.tsx`.
+  - Joel: decir quién firma (nombre, bio corta y foto). Con eso se hace la página de autor.
 
 - [ ] **Cero imágenes en todo el blog.** 18 artículos, ninguno con una sola
       imagen. Refuerza la lectura de "contenido generado en masa" que ya
       disparó el rechazo.
   - Evidencia: `grep -c '!\[' public/posts/*.md` → 0 en los 18 archivos.
     `public/` no contiene ningún `.png`/`.jpg`/`.webp`.
+  - 2026-12-11 (rama `claude/taller`, sin push): 4 capturas reales del himnario en la guía paso a paso. Los otros 17 siguen sin imagen.
+  - **Hallazgo:** varios artículos describen funciones que el himnario no tiene (verificado en el código de `church/himnario`): acordes, búsqueda por número o autor, favoritos, modo oscuro, modo sin conexión, tamaño de letra y sincronización. La guía paso a paso quedó corregida. Joel: borrar o reescribir `guia-uso-himnario-digital`, `nuevas-funcionalidades-himnario`, `lanzamiento-himnario-digital` y `beneficios-himnario-digital` (recomendado: borrarlos y dejar solo la guía correcta); es probable que pesen en el rechazo de AdSense.
 
 - [ ] **Blog dormido desde febrero.** Último post: 2026-02-14. Casi 6 meses sin
       publicar en un sitio que pide monetización.
   - Evidencia: `max(date)` sobre `posts/posts.json` = `2026-02-14`.
     Distribución: 12 posts en ene-2025, 6 en feb-2026, nada después.
+  - 2026-12-11: no se redactaron artículos con IA a propósito: reforzaría el motivo del rechazo. Joel: dar tema y material propio (servicios, historia local, entrevistas) y se les da forma.
 
 **Revisado el 2026-08-18 y confirmado que sigue igual**: `posts/posts.json`
 sin cambios desde febrero, 0 imágenes en los 18 `.md`, sin ruta de autor.

@@ -10,37 +10,41 @@ El Himnario Digital de IAFCJ está disponible las 24 horas en [himnario.iafcj.ap
 
 ## Paso 2: Buscar un himno
 
-Tienes varias formas de encontrar un himno:
+![Portada del himnario con los botones Listado y Categorías](/images/blog/himnario-inicio.jpg)
 
-- **Por número:** Si sabes el número (por ejemplo 45), escríbelo en el buscador.
-- **Por título:** Escribe parte del título («Sublime gracia», «Cuan grande es él»).
-- **Por palabra en la letra:** Escribe una frase o palabra que recuerdes del himno.
+- **Por título o por letra:** escribe en el buscador una parte del título o una frase que recuerdes. Los resultados aparecen debajo, en la misma página.
+- **Por orden alfabético:** toca **Listado** y elige la letra inicial.
+- **Por tema:** toca **Categorías**.
 
-Los resultados aparecen al momento. Toca o haz clic en el himno que quieras ver.
+![Resultados de buscar la palabra «gracia»](/images/blog/himnario-busqueda.jpg)
 
-## Paso 3: Ver letra y acordes
+## Paso 3: Leer la letra
 
-En la ficha del himno verás:
+![Himno «Agua de vida» con su categoría y sus estrofas numeradas](/images/blog/himnario-himno.jpg)
 
-- La letra completa (todas las estrofas y el coro).
-- Los acordes para guitarra o teclado.
-- El número, título, autor y categoría.
+En la página del himno verás:
 
-Puedes hacer zoom en el texto si lo necesitas (especialmente útil en móvil).
+- El título y la categoría (y el autor, cuando se conoce).
+- La letra completa, con las estrofas numeradas.
+- Otros himnos de la misma categoría.
+
+El himnario muestra solo la letra: no incluye acordes ni partituras. Para agrandar el texto usa el zoom de tu navegador.
 
 ## Paso 4: Usarlo en el servicio o ensayo
 
-- **Directores de alabanza:** Ten la lista de himnos del día y ábrelos por número o título antes del culto.
-- **Equipos de música:** Usen el himnario en el ensayo para revisar letras y acordes.
+- **Directores de alabanza:** Ten la lista de himnos del día y ábrelos desde el buscador antes del culto.
+- **Equipos de música:** Usen el himnario en el ensayo para revisar las letras.
 - **Congregación:** Sigan la letra desde el celular o la tablet durante la alabanza.
 
-El diseño está pensado para leerse bien en pantallas pequeñas y con poca luz.
+El diseño está pensado para leerse bien en pantallas pequeñas.
 
-## Paso 5: Compartir un himno
+## Paso 5: Compartir o imprimir un himno
 
-Si la opción está disponible, puedes copiar el enlace del himno y compartirlo por WhatsApp o mensaje para que otros abran el mismo himno directamente.
+Al final de cada himno están los botones para compartirlo por WhatsApp, Facebook o X, y para imprimirlo.
 
 ## Explorar por categorías
+
+![Lista de categorías del himnario con el número de himnos de cada una](/images/blog/himnario-categorias.jpg)
 
 Además de buscar un himno específico, puedes explorar el himnario por categoría temática — adoración, alabanza, navidad, Semana Santa, bautismo, Santa Cena y más. Esto es especialmente útil cuando estás planificando un servicio con un tema particular y buscas opciones que ya conoces poco, en vez de repetir siempre los mismos himnos familiares.
 
@@ -58,18 +62,18 @@ No. La consulta de himnos, búsqueda y navegación por categorías está disponi
 **¿Funciona sin conexión a internet?**
 No, necesitas conexión activa para cargar el himnario, ya que el contenido se actualiza directamente desde el servidor.
 
-**¿Qué hago si encuentro un error en una letra o acorde?**
-Escríbenos a contacto@iafcj.app con el nombre del himno y el error específico. Revisamos y corregimos el contenido reportado.
+**¿Qué hago si encuentro un error en una letra?**
+Escríbenos a contacto@iafcj.app con el título del himno y el error específico. Revisamos y corregimos el contenido reportado.
 
 **¿Puedo sugerir que se agregue un himno que no está?**
-Sí. Envíanos el título (y si es posible, letra y acordes) y lo evaluamos para agregarlo al catálogo.
+Sí. Envíanos el título (y si es posible, la letra) y lo evaluamos para agregarlo al catálogo.
 
 ## Consejos para directores de alabanza
 
 Si lideras el ministerio de música en tu congregación, estos hábitos te ahorran tiempo:
 
 - **Prepara la lista de himnos del servicio con anticipación**, no minutos antes de empezar. Ábrelos y verifica que carguen bien desde tu dispositivo específico.
-- **Comparte los enlaces directos** con tu equipo antes del ensayo, para que todos lleguen ya familiarizados con la letra y acordes del repertorio.
+- **Comparte los enlaces directos** con tu equipo antes del ensayo, para que todos lleguen ya familiarizados con las letras del repertorio.
 - **Ten un plan B sin conexión**, como una copia impresa de los himnos del día, para el caso poco común de fallas de red durante el servicio.
 
 ## Solución de problemas comunes
@@ -78,13 +82,13 @@ Si lideras el ministerio de música en tu congregación, estos hábitos te ahorr
 Verifica tu conexión a internet primero. Si el problema persiste, intenta cerrar y reabrir el navegador, o probar desde otro dispositivo para descartar que sea un problema local.
 
 **No encuentro un himno que sé que existe:**
-Prueba con menos palabras de búsqueda — a veces buscar una frase muy larga o con errores de ortografía no arroja resultados. Busca por una sola palabra clave o por el número si lo conoces.
+Prueba con menos palabras de búsqueda — a veces buscar una frase muy larga o con errores de ortografía no arroja resultados. Busca por una sola palabra clave o entra por **Listado** o **Categorías**.
 
 **El texto se ve muy pequeño en mi pantalla:**
 Usa la función de zoom de tu navegador (generalmente Ctrl/Cmd + "+") para agrandar el texto sin afectar el diseño de la página.
 
 **Quiero usarlo durante un apagón o sin señal:**
-El himnario necesita conexión activa, así que para esos casos concretos conviene tener impresa o descargada de antemano la lista de himnos que usarás ese día.
+El himnario necesita conexión activa, así que para esos casos concretos conviene imprimir de antemano los himnos que usarás ese día.
 
 ## En resumen
 
