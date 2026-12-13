@@ -30,7 +30,7 @@ actualizado: 2026-09-04
   - Evidencia: `grep -c '!\[' public/posts/*.md` → 0 en los 18 archivos.
     `public/` no contiene ningún `.png`/`.jpg`/`.webp`.
   - 2026-12-11 (rama `claude/taller`, sin push): 4 capturas reales del himnario en la guía paso a paso. Los otros 17 siguen sin imagen.
-  - **Hallazgo:** varios artículos describen funciones que el himnario no tiene (verificado en el código de `church/himnario`): acordes, búsqueda por número o autor, favoritos, modo oscuro, modo sin conexión, tamaño de letra y sincronización. La guía paso a paso quedó corregida. Joel: borrar o reescribir `guia-uso-himnario-digital`, `nuevas-funcionalidades-himnario`, `lanzamiento-himnario-digital` y `beneficios-himnario-digital` (recomendado: borrarlos y dejar solo la guía correcta); es probable que pesen en el rechazo de AdSense.
+  - **Hallazgo:** varios artículos describen funciones que el himnario no tiene (verificado en el código de `church/himnario`): acordes, búsqueda por número o autor, favoritos, modo oscuro, modo sin conexión, tamaño de letra y sincronización. La guía paso a paso quedó corregida. 2026-12-12: Joel pidió borrar `guia-uso-himnario-digital`, `nuevas-funcionalidades-himnario`, `lanzamiento-himnario-digital` y `beneficios-himnario-digital`; borrados en `claude/taller` (`posts.json` y los `.md`; quedan 14 posts, sitemap con 20 URLs, `npm run build` y `npm test` verdes), **sin push**: sus URLs dan 404 hasta que `claude/taller` llegue a `main` y se despliegue. Joel: decir si se fusiona y se hace push.
 
 - [ ] **Blog dormido desde febrero.** Último post: 2026-02-14. Casi 6 meses sin
       publicar en un sitio que pide monetización.
