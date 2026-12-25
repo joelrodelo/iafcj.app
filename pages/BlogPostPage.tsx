@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { BlogPost } from '../components/blog/BlogPost';
-import { getPostBySlug, BlogPost as BlogPostType } from '../utils/blogLoader';
+import { getCachedPost, getPostBySlug, BlogPost as BlogPostType } from '../utils/blogLoader';
 import { useSEO } from '../utils/useSEO';
 
 export const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
-  const [post, setPost] = useState<BlogPostType | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [post, setPost] = useState<BlogPostType | null>(() => getCachedPost(slug));
+  const [loading, setLoading] = useState(!post);
 
   // SEO dinámico basado en el post
   useSEO({

@@ -29,7 +29,15 @@ export const getAllPosts = (): BlogPostMetadata[] => {
   );
 };
 
+// Artículos ya descargados en esta visita, por slug. Permite que BlogPostPage
+// pinte el artículo en su primer render, sin pasar por "Cargando...".
+const cache = new Map<string, BlogPost>();
+export const getCachedPost = (slug = ''): BlogPost | null => cache.get(slug) ?? null;
+
 export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
+  const cached = getCachedPost(slug);
+  if (cached) return cached;
+
   const metadata = postsMetadata.find(p => p.slug === slug);
   if (!metadata) {
     return null;
@@ -48,10 +56,12 @@ export const getPostBySlug = async (slug: string): Promise<BlogPost | null> => {
     return null;
   }
 
-  return {
+  const post = {
     ...metadata,
     content: markdown.trim(),
   };
+  cache.set(slug, post);
+  return post;
 };
 
 // Synchronous version for initial load (returns metadata only)
